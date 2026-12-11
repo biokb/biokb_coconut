@@ -6,7 +6,7 @@ import urllib.request
 import zipfile
 from dataclasses import dataclass
 from datetime import datetime
-from typing import Optional, Type
+from typing import Optional
 from urllib.parse import urlparse
 
 import pandas as pd
@@ -142,7 +142,7 @@ class DbManager:
         return path_to_file
 
     def insert_one_to_n_table(
-        self, df: DataFrame, column_name: str, model: Type[models.Base]
+        self, df: DataFrame, column_name: str, model: type[models.Base]
     ) -> tuple[int, DataFrame]:
         """
         Insert unique values from a DataFrame column into a database table and return the original DataFrame with added ID mappings.
@@ -153,7 +153,7 @@ class DbManager:
         Args:
             df (DataFrame): The input DataFrame containing the data to process.
             column_name (str): The name of the column containing values to extract and insert.
-            model (Type[models.Base]): The SQLAlchemy model class representing the target database table.
+            model (type[models.Base]): The SQLAlchemy model class representing the target database table.
 
         Returns:
             DataFrame: The original DataFrame with an additional column '{column_name}_id' containing
@@ -368,8 +368,8 @@ class DbManager:
         self,
         column_series: Series,
         column_name: str,
-        joining_model: Type[models.Base],
-        model: Type[models.Base],
+        joining_model: type[models.Base],
+        model: type[models.Base],
     ) -> tuple[int, int]:
         """Import a many-to-many relationship column from a pandas Series to database tables.
         This method processes a pandas Series containing pipe-separated values ('|') and creates
@@ -379,12 +379,12 @@ class DbManager:
                 and imported. The series name will be used as the index column name.
             column_name (str): The name of the column in the target table that will store
                 the unique values.
-            joining_model (Type[models.Base]): SQLAlchemy model class for the association table
+            joining_model (type[models.Base]): SQLAlchemy model class for the association table
                 that will store the many-to-many relationships.
-            model (Type[models.Base]): SQLAlchemy model class for the table that will store
+            model (type[models.Base]): SQLAlchemy model class for the table that will store
                 the unique values from the column_series.
         Returns:
-            None
+            tuple[int, int]: A tuple containing the number of inserted unique records and the number of inserted association records.
         Note:
             - The method assumes the column_series contains string values separated by '|'
             - Drops NaN values before processing
